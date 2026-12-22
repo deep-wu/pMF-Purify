@@ -1,0 +1,47 @@
+strengths: [0.10, 0.16, 0.22, 0.28, 0.34, 0.40]
+lora:
+  rank: 8
+  alpha: 8
+  blocks: [4, 5, 6, 7]  # zero-based prediction blocks
+attacks:
+  pgd100: {steps: 100, eps_255: 4, step_255: 1}
+  autoattack: {version: standard, eps_255: 4}
+  targetpgd40: {steps: 40, eps_255: 16, step_255: 0.4}
+training:
+  fit: 4000
+  held: 1000
+  seed: 0
+  base_strength: 0.22
+  weight_decay: 0.01
+  feature_weight: 0.5
+  attack_by_backbone:
+    resnet50: pgd100
+    resnet152: targetpgd40
+selector: {epochs: 20, lr: 0.001, batch_size: 256, seed: 0}
+joint:
+  warmup_steps: 500
+  joint_steps: 2500
+  validate_every: 500
+  batch_size: 8
+  microbatch: 2
+  repair_lr: 0.0001
+  lora_lr: 0.000005
+  grad_clip: 0.5
+  clean_weight: 2.0
+  clean_ce_cap: 4.0
+  source_step: 4000
+  adv_weight_start: 0.1
+  adv_ramp_steps: 8000
+refinement:
+  epochs: 6
+  seed: 2026
+  batch_size: 16
+  lr: 0.00001
+  grad_clip: 1.0
+  max_accuracy_drop: 0.005  # fraction on clean and targeted views
+calibration:
+  step_sizes: [200, 100, 50, 25, 10, 5]  # thousandths of a logit
+  max_offset: 400  # same units
+  rounds: 6
+  penalty: 0.005
+  max_clean_drop: 5  # number of held-out images

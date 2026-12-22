@@ -1,0 +1,7 @@
+torch>=2.6
+torchvision>=0.21
+numpy
+Pillow
+PyYAML>=6.0
+# ImageNet evaluation
+autoattack @ git+https://github.com/fra31/auto-attack.git
